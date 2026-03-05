@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Flow - Habit Tracker</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for UI Elements -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Daily Flow</h1>
+                <p class="subtitle" id="current-date">Today</p>
+            </div>
+            <div class="progress-ring-container">
+                 <svg class="progress-ring" width="60" height="60">
+                    <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                    <circle class="progress-ring__circle" stroke="url(#gradient)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8B5CF6" />
+                            <stop offset="100%" stop-color="#3B82F6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="progress-text" id="progress-percentage">0%</span>
+            </div>
+        </header>
+
+        <main>
+            <form id="add-habit-form" class="add-habit-form">
+                <div class="input-group">
+                    <i class="ph ph-plus text-muted"></i>
+                    <input type="text" id="habit-input" placeholder="What habit do you want to build?" autocomplete="off" required>
+                </div>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+
+            <div class="habits-section">
+                <!-- Habits list will be injected here -->
+                <ul id="habits-list" class="habits-list">
+                    <!-- Example empty state -->
+                    <div id="empty-state" class="empty-state">
+                        <i class="ph ph-sparkle"></i>
+                        <p>No habits yet. Start building your routine!</p>
+                    </div>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
